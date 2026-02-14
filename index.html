@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Học Tập: Sulfur và Sulfur Dioxide</title>
+    <style>
+        :root {
+            --yellow: #f4c430;
+            --blue: #0b3d91;
+            --pink: #c2185b;
+            --light-bg: #fdfdfd;
+            --success: #2e7d32;
+            --error: #c62828;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--blue), #1557b0);
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+            border-bottom: 5px solid var(--yellow);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* STUDENT INFO */
+        .student-info {
+            padding: 20px 30px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .student-info .input-group {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 0;
+        }
+
+        .student-info label {
+            font-weight: bold;
+            color: var(--blue);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .student-info input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 20px 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        h2 {
+            color: var(--pink);
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--yellow);
+            padding-left: 10px;
+        }
+
+        .points {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: normal;
+            margin-left: 10px;
+        }
+
+        /* 1. KÉO THẢ (TAP TO SELECT STYLE) */
+        .drag-source {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            min-height: 60px;
+        }
+
+        .draggable-item {
+            background: var(--yellow);
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background 0.2s;
+            user-select: none;
+        }
+
+        .draggable-item:hover {
+            transform: translateY(-2px);
+            background: #fdd835;
+        }
+
+        .draggable-item.selected {
+            background: var(--blue);
+            color: white;
+            outline: 2px solid var(--pink);
+        }
+
+        .matching-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .matching-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            vertical-align: middle;
+        }
+
+        .drop-zone {
+            width: 200px;
+            height: 40px;
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .drop-zone:hover {
+            background: #e3e3e3;
+        }
+
+        /* 2. NỐI (DROPDOWN) */
+        .dropdown-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .dropdown-col-1 {
+            font-weight: 600;
+            color: var(--blue);
+            width: 45%;
+        }
+
+        .dropdown-select {
+            width: 50%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            font-size: 1rem;
+        }
+
+        /* 3 & 4. TRẮC NGHIỆM & ĐÚNG SAI */
+        .question-block {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .tf-grid {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+
+        label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* 5. TÌNH HUỐNG */
+        .situation-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid var(--blue);
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 150px;
+            font-size: 1rem;
+        }
+
+        /* FOOTER & BUTTONS */
+        .footer {
+            padding: 30px;
+            text-align: center;
+            background: #f9f9f9;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-grade {
+            background-color: var(--pink);
+        }
+
+        .btn-grade:hover {
+            background-color: #a0134b;
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            background-color: var(--blue);
+        }
+
+        .btn-reset:hover {
+            background-color: #082d6b;
+            transform: translateY(-2px);
+        }
+
+        /* FEEDBACK STYLES */
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none; /* Hidden by default */
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+
+        .feedback-msg {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        /* CORRECT/INCORRECT STYLING */
+        .correct {
+            border: 2px solid var(--success) !important;
+            background-color: #e8f5e9 !important;
+        }
+
+        .incorrect {
+            border: 2px solid var(--error) !important;
+            background-color: #ffebee !important;
+        }
+
+        .correct-answer-text {
+            color: var(--error);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .show-answer .correct-answer-text {
+            display: block;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .tf-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tf-grid label {
+                margin-left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Phiếu Học Tập Hóa Học 11</h1>
+            <p>Bài: Sulfur và Sulfur Dioxide</p>
+        </header>
+
+        <!-- Student Info -->
+        <div class="student-info">
+            <div class="input-group">
+                <label for="student-name">Họ và tên:</label>
+                <input type="text" id="student-name" placeholder="Nhập họ tên học sinh...">
+            </div>
+            <div class="input-group">
+                <label for="student-class">Lớp:</label>
+                <input type="text" id="student-class" placeholder="Nhập lớp...">
+            </div>
+        </div>
+
+        <!-- Section 1: Drag and Drop -->
+        <section id="section-drag-drop">
+            <h2>I. 1. Nối Ý (Kéo - Thả) <span class="points">(1.5 điểm)</span></h2>
+            <p style="font-size: 0.9em; color: #555;"><i>Hướng dẫn: Chọn (click) vào thẻ màu vàng, sau đó chọn (click) vào ô trống tương ứng ở Cột B.</i></p>
+
+            <div class="drag-source" id="drag-source">
+                <!-- Source items will be dynamically shuffled here -->
+                <div class="draggable-item" data-value="e">Lưu huỳnh đơn chất</div>
+                <div class="draggable-item" data-value="b">Sản phẩm khi đốt sulfur trong O₂</div>
+                <div class="draggable-item" data-value="c">Muối tạo thành khi S tác dụng với Fe</div>
+                <div class="draggable-item" data-value="a">Cấu tạo phân tử vòng</div>
+                <div class="draggable-item" data-value="d">Chất khí mùi trứng thối</div>
+                <div class="draggable-item" data-value="f">Phản ứng thể hiện SO₂ là chất oxi hóa</div>
+            </div>
+
+            <table class="matching-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Cột A</th>
+                        <th>Cột B (Thả vào đây)</th>
+                    </tr>
+                </thead>
+                <tbody id="drag-drop-body">
+                    <tr><td>1. S</td><td class="drop-zone" data-correct="e"></td></tr>
+                    <tr><td>2. SO₂</td><td class="drop-zone" data-correct="b"></td></tr>
+                    <tr><td>3. FeS</td><td class="drop-zone" data-correct="c"></td></tr>
+                    <tr><td>4. S₈</td><td class="drop-zone" data-correct="a"></td></tr>
+                    <tr><td>5. H₂S</td><td class="drop-zone" data-correct="d"></td></tr>
+                    <tr><td>6. SO₂ + 2H₂S → 3S + 2H₂O</td><td class="drop-zone" data-correct="f"></td></tr>
+                </tbody>
+            </table>
+            <!-- Hidden feedback area for wrong answers -->
+            <div id="dd-feedback" class="correct-answer-text"></div>
+        </section>
+
+        <!-- Section 2: Matching Dropdown -->
+        <section id="section-matching">
+            <h2>I. 2. Chọn Cặp Tương Ứng <span class="points">(1.5 điểm)</span></h2>
+            <div class="dropdown-row">
+                <span class="dropdown-col-1">1. Sulfur ở điều kiện thường</span>
+                <select class="dropdown-select" data-correct="d">
+                    <option value="">-- Chọn --</option>
+                    <option value="a">a. Tác dụng với H₂S</option>
+                    <option value="b">b. Tác dụng với O₂</option>
+                    <option value="c">c. Chất khí không màu, mùi hắc</option>
+                    <option value="d">d. Chất rắn màu vàng</option>
+                    <option value="e">e. Dung môi CS₂</option>
+                    <option value="f">f. Tạo môi trường acid yếu</option>
+                </select>
+                <div class="correct-answer-text">Đáp án đúng: d</div>
+            </div>
+            <div class="dropdown-row">
+                <span class="dropdown-col-1">2. SO₂</span>
+                <select class="dropdown-select" data-correct="c">
+                    <option value="">-- Chọn --</option>
+                    <option value="a">a. Tác dụng với H₂S</option>
+                    <option value="b">b. Tác dụng với O₂</option>
+                    <option value="c">c. Chất khí không màu, mùi hắc</option>
+                    <option value="d">d. Chất rắn màu vàng</option>
+                    <option value="e">e. Dung môi CS₂</option>
+                    <option value="f">f. Tạo môi trường acid yếu</option>
+                </select>
+                <div class="correct-answer-text">Đáp án đúng: c</div>
+            </div>
+            <div class="dropdown-row">
+                <span class="dropdown-col-1">3. Sulfur có tính khử khi</span>
+                <select class="dropdown-select" data-correct="b">
+                    <option value="">-- Chọn --</option>
+                    <option value="a">a. Tác dụng với H₂S</option>
+                    <option value="b">b. Tác dụng với O₂</option>
+                    <option value="c">c. Chất khí không màu, mùi hắc</option>
+                    <option value="d">d. Chất rắn màu vàng</option>
+                    <option value="e">e. Dung môi CS₂</option>
+                    <option value="f">f. Tạo môi trường acid yếu</option>
+                </select>
+                <div class="correct-answer-text">Đáp án đúng: b</div>
+            </div>
+            <div class="dropdown-row">
+                <span class="dropdown-col-1">4. SO₂ có tính oxi hóa khi</span>
+                <select class="dropdown-select" data-correct="a">
+                    <option value="">-- Chọn --</option>
+                    <option value="a">a. Tác dụng với H₂S</option>
+                    <option value="b">b. Tác dụng với O₂</option>
+                    <option value="c">c. Chất khí không màu, mùi hắc</option>
+                    <option value="d">d. Chất rắn màu vàng</option>
+                    <option value="e">e. Dung môi CS₂</option>
+                    <option value="f">f. Tạo môi trường acid yếu</option>
+                </select>
+                <div class="correct-answer-text">Đáp án đúng: a</div>
+            </div>
+            <div class="dropdown-row">
+                <span class="dropdown-col-1">5. Sulfur tan tốt trong</span>
+                <select class="dropdown-select" data-correct="e">
+                    <option value="">-- Chọn --</option>
+                    <option value="a">a. Tác dụng với H₂S</option>
+                    <option value="b">b. Tác dụng với O₂</option>
+                    <option value="c">c. Chất khí không màu, mùi hắc</option>
+                    <option value="d">d. Chất rắn màu vàng</option>
+                    <option value="e">e. Dung môi CS₂</option>
+                    <option value="f">f. Tạo môi trường acid yếu</option>
+                </select>
+                <div class="correct-answer-text">Đáp án đúng: e</div>
+            </div>
+            <div class="dropdown-row">
+                <span class="dropdown-col-1">6. SO₂ tan nhiều trong nước</span>
+                <select class="dropdown-select" data-correct="f">
+                    <option value="">-- Chọn --</option>
+                    <option value="a">a. Tác dụng với H₂S</option>
+                    <option value="b">b. Tác dụng với O₂</option>
+                    <option value="c">c. Chất khí không màu, mùi hắc</option>
+                    <option value="d">d. Chất rắn màu vàng</option>
+                    <option value="e">e. Dung môi CS₂</option>
+                    <option value="f">f. Tạo môi trường acid yếu</option>
+                </select>
+                <div class="correct-answer-text">Đáp án đúng: f</div>
+            </div>
+        </section>
+
+        <!-- Section 3: Multiple Choice -->
+        <section id="section-mcq">
+            <h2>I. 3. Trắc Nghiệm <span class="points">(3 điểm)</span></h2>
+            
+            <div class="question-block" data-correct="C">
+                <span class="question-text">Câu 1: Phân tử sulfur (S) ở điều kiện thường tồn tại dưới dạng phân tử có mấy nguyên tử?</span>
+                <div class="options-grid">
+                    <label><input type="radio" name="mcq1" value="A"> A. S₂</label>
+                    <label><input type="radio" name="mcq1" value="B"> B. S₄</label>
+                    <label><input type="radio" name="mcq1" value="C"> C. S₈</label>
+                    <label><input type="radio" name="mcq1" value="D"> D. S₆</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: C</div>
+            </div>
+
+            <div class="question-block" data-correct="D">
+                <span class="question-text">Câu 2: Sulfur dioxide (SO₂) thuộc loại oxide nào sau đây?</span>
+                <div class="options-grid">
+                    <label><input type="radio" name="mcq2" value="A"> A. Oxide trung tính</label>
+                    <label><input type="radio" name="mcq2" value="B"> B. Oxide lưỡng tính</label>
+                    <label><input type="radio" name="mcq2" value="C"> C. Oxide base</label>
+                    <label><input type="radio" name="mcq2" value="D"> D. Oxide acid</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: D</div>
+            </div>
+
+            <div class="question-block" data-correct="B">
+                <span class="question-text">Câu 3: Kim loại nào tác dụng với Sulfur ngay ở nhiệt độ thường?</span>
+                <div class="options-grid">
+                    <label><input type="radio" name="mcq3" value="A"> A. Fe</label>
+                    <label><input type="radio" name="mcq3" value="B"> B. Hg</label>
+                    <label><input type="radio" name="mcq3" value="C"> C. Zn</label>
+                    <label><input type="radio" name="mcq3" value="D"> D. Al</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: B</div>
+            </div>
+
+            <div class="question-block" data-correct="B">
+                <span class="question-text">Câu 4: Trong công nghiệp, SO₂ được điều chế chủ yếu bằng cách nào?</span>
+                <div class="options-grid">
+                    <label><input type="radio" name="mcq4" value="A"> A. Đốt cháy H₂S</label>
+                    <label><input type="radio" name="mcq4" value="B"> B. Đốt cháy quặng pyrite (FeS₂)</label>
+                    <label><input type="radio" name="mcq4" value="C"> C. Phân hủy CaSO₃</label>
+                    <label><input type="radio" name="mcq4" value="D"> D. Cho Cu tác dụng với H₂SO₄ đặc</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: B</div>
+            </div>
+
+            <div class="question-block" data-correct="B">
+                <span class="question-text">Câu 5: Ứng dụng nào sau đây KHÔNG phải của Sulfur?</span>
+                <div class="options-grid">
+                    <label><input type="radio" name="mcq5" value="A"> A. Lưu hóa cao su</label>
+                    <label><input type="radio" name="mcq5" value="B"> B. Sản xuất muối ăn (NaCl)</label>
+                    <label><input type="radio" name="mcq5" value="C"> C. Sản xuất acid sulfuric</label>
+                    <label><input type="radio" name="mcq5" value="D"> D. Sản xuất thuốc trừ sâu</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: B</div>
+            </div>
+
+            <div class="question-block" data-correct="C">
+                <span class="question-text">Câu 6: Nguyên nhân chính gây ra hiện tượng mưa acid là do khí thải nào?</span>
+                <div class="options-grid">
+                    <label><input type="radio" name="mcq6" value="A"> A. CO₂</label>
+                    <label><input type="radio" name="mcq6" value="B"> B. NH₃</label>
+                    <label><input type="radio" name="mcq6" value="C"> C. SO₂ và NOₓ</label>
+                    <label><input type="radio" name="mcq6" value="D"> D. CH₄</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: C</div>
+            </div>
+        </section>
+
+        <!-- Section 4: True/False -->
+        <section id="section-tf">
+            <h2>I. 4. Đúng / Sai <span class="points">(1.5 điểm)</span></h2>
+            
+            <div class="question-block tf-item" data-correct="true">
+                <div class="tf-grid">
+                    <span class="tf-statement">1. Sulfur có hai dạng thù hình chính là sulfur đơn tà và sulfur tà phương.</span>
+                    <label><input type="radio" name="tf1" value="true"> Đúng</label>
+                    <label><input type="radio" name="tf1" value="false"> Sai</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: Đúng</div>
+            </div>
+
+            <div class="question-block tf-item" data-correct="false">
+                <div class="tf-grid">
+                    <span class="tf-statement">2. Trong các phản ứng hóa học, sulfur chỉ thể hiện tính oxi hóa.</span>
+                    <label><input type="radio" name="tf2" value="true"> Đúng</label>
+                    <label><input type="radio" name="tf2" value="false"> Sai</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: Sai (S vừa có tính khử, vừa có tính oxi hóa)</div>
+            </div>
+
+            <div class="question-block tf-item" data-correct="true">
+                <div class="tf-grid">
+                    <span class="tf-statement">3. SO₂ là một trong những nguyên nhân gây mưa acid, phá hủy công trình xây dựng.</span>
+                    <label><input type="radio" name="tf3" value="true"> Đúng</label>
+                    <label><input type="radio" name="tf3" value="false"> Sai</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: Đúng</div>
+            </div>
+
+            <div class="question-block tf-item" data-correct="true">
+                <div class="tf-grid">
+                    <span class="tf-statement">4. Hydrogen sulfide (H₂S) là chất khí rất độc, nồng độ cao có thể gây tử vong.</span>
+                    <label><input type="radio" name="tf4" value="true"> Đúng</label>
+                    <label><input type="radio" name="tf4" value="false"> Sai</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: Đúng</div>
+            </div>
+
+            <div class="question-block tf-item" data-correct="true">
+                <div class="tf-grid">
+                    <span class="tf-statement">5. Sulfur dioxide có khả năng tẩy màu, được dùng để tẩy trắng bột giấy.</span>
+                    <label><input type="radio" name="tf5" value="true"> Đúng</label>
+                    <label><input type="radio" name="tf5" value="false"> Sai</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: Đúng</div>
+            </div>
+
+            <div class="question-block tf-item" data-correct="false">
+                <div class="tf-grid">
+                    <span class="tf-statement">6. SO₂ là khí không màu, không mùi, không độc.</span>
+                    <label><input type="radio" name="tf6" value="true"> Đúng</label>
+                    <label><input type="radio" name="tf6" value="false"> Sai</label>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: Sai (SO₂ có mùi hắc, độc)</div>
+            </div>
+        </section>
+
+        <!-- Section 5: Situation -->
+        <section id="section-situation">
+            <h2>I. 5. Tình huống thực tế <span class="points">(2.5 điểm)</span></h2>
+            <div class="situation-box">
+                <p><strong>Đề bài:</strong> Hydrogen sulfide (H₂S) là một chất khí không màu, mùi trứng thối, rất độc. Tại một nhà máy, thiết bị đo khí thải ghi nhận nồng độ H₂S là <strong>190.5 mg/m³</strong> (ở điều kiện chuẩn 25°C, 1 bar). Biết khối lượng mol của H₂S là 34 g/mol.</p>
+                <p>Sử dụng công thức quy đổi: <br>
+                <code>ppm = (mg/m³ × 24.79) / M</code></p>
+            </div>
+
+            <div class="question-block" id="calc-block">
+                <div class="input-group">
+                    <label><strong>1. Tính giá trị nồng độ ra đơn vị ppm (Làm tròn đến 1 chữ số thập phân):</strong></label>
+                    <br>
+                    <input type="number" id="ppm-input" placeholder="Nhập số..." step="0.1"> 
+                    <span>ppm</span>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: 138.9 ppm (±0.5)</div>
+            </div>
+
+            <div class="question-block" id="risk-block">
+                <div class="input-group">
+                    <label><strong>2. Đánh giá mức độ nguy hiểm dựa trên kết quả tính được:</strong></label>
+                    <div style="margin-top: 10px;">
+                        <label><input type="radio" name="risk" value="safe"> An toàn (< 10 ppm)</label>
+                        <label><input type="radio" name="risk" value="irritation"> Kích ứng nhẹ (10 - 50 ppm)</label>
+                        <label><input type="radio" name="risk" value="danger"> Gây kích thích mạnh nhưng chưa nguy hiểm tính mạng (50 - 200 ppm)</label>
+                        <label><input type="radio" name="risk" value="lethal"> Nguy hiểm tính mạng ngay lập tức (> 500 ppm)</label>
+                    </div>
+                </div>
+                <div class="correct-answer-text">Đáp án đúng: Gây kích thích mạnh nhưng chưa nguy hiểm tính mạng</div>
+            </div>
+        </section>
+
+        <!-- Result Footer -->
+        <footer class="footer">
+            <button class="btn btn-grade" onclick="gradeExam()">CHẤM ĐIỂM</button>
+            <button class="btn btn-reset" onclick="resetExam()">LÀM LẠI</button>
+
+            <div id="result-box" class="result-box">
+                <div class="score-display">Tổng điểm: <span id="total-score">0</span> / 10</div>
+                <div style="font-size: 1.1rem; margin-bottom: 5px;">Số câu đúng: <span id="correct-count">0</span> / 26</div>
+                <div id="feedback-msg" class="feedback-msg"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // --- LOGIC KÉO THẢ (TAP TO SELECT) ---
+        let selectedItem = null;
+        const draggables = document.querySelectorAll('.draggable-item');
+        const dropZones = document.querySelectorAll('.drop-zone');
+        const sourceContainer = document.getElementById('drag-source');
+
+        // Hàm trộn ngẫu nhiên các thẻ kéo thả khi load trang
+        function shuffleDraggables() {
+            for (let i = sourceContainer.children.length; i >= 0; i--) {
+                sourceContainer.appendChild(sourceContainer.children[Math.random() * i | 0]);
+            }
+        }
+        shuffleDraggables();
+
+        draggables.forEach(item => {
+            item.addEventListener('click', function() {
+                // Nếu item đang nằm trong dropzone, trả nó về source
+                if (this.parentElement.classList.contains('drop-zone')) {
+                    sourceContainer.appendChild(this);
+                    this.classList.remove('selected');
+                    selectedItem = null;
+                    return;
+                }
+
+                // Chọn item từ source
+                if (selectedItem) {
+                    selectedItem.classList.remove('selected');
+                }
+                selectedItem = this;
+                this.classList.add('selected');
+            });
+        });
+
+        dropZones.forEach(zone => {
+            zone.addEventListener('click', function() {
+                if (selectedItem) {
+                    // Nếu zone đã có item, trả item cũ về source
+                    if (this.children.length > 0) {
+                        sourceContainer.appendChild(this.children[0]);
+                    }
+                    // Thêm item mới vào zone
+                    this.appendChild(selectedItem);
+                    selectedItem.classList.remove('selected');
+                    selectedItem = null;
+                } else if (this.children.length > 0) {
+                    // Nếu click vào zone đã có item mà không chọn gì -> trả về source
+                    sourceContainer.appendChild(this.children[0]);
+                }
+            });
+        });
+
+        // --- HÀM CHẤM ĐIỂM ---
+        function gradeExam() {
+            let totalScore = 0;
+            let correctCount = 0;
+            
+            // Xóa style cũ
+            document.querySelectorAll('.correct, .incorrect, .show-answer').forEach(el => {
+                el.classList.remove('correct', 'incorrect', 'show-answer');
+            });
+
+            // 1. CHẤM KÉO THẢ (1.5đ / 6 câu = 0.25đ/câu)
+            dropZones.forEach(zone => {
+                const correctVal = zone.dataset.correct;
+                const child = zone.firstElementChild;
+                let isCorrect = false;
+
+                if (child && child.dataset.value === correctVal) {
+                    isCorrect = true;
+                    totalScore += 0.25;
+                    correctCount++;
+                    zone.classList.add('correct');
+                } else {
+                    zone.classList.add('incorrect');
+                }
+            });
+
+            // 2. CHẤM NỐI (DROPDOWN) (1.5đ / 6 câu = 0.25đ/câu)
+            document.querySelectorAll('.dropdown-select').forEach(select => {
+                const row = select.parentElement;
+                if (select.value === select.dataset.correct) {
+                    totalScore += 0.25;
+                    correctCount++;
+                    row.classList.add('correct');
+                } else {
+                    row.classList.add('incorrect');
+                    row.classList.add('show-answer');
+                }
+            });
+
+            // 3. CHẤM TRẮC NGHIỆM (3đ / 6 câu = 0.5đ/câu)
+            document.querySelectorAll('#section-mcq .question-block').forEach(block => {
+                const correctAns = block.dataset.correct;
+                const userAns = block.querySelector('input[type="radio"]:checked');
+                
+                if (userAns && userAns.value === correctAns) {
+                    totalScore += 0.5;
+                    correctCount++;
+                    block.classList.add('correct');
+                } else {
+                    block.classList.add('incorrect');
+                    block.classList.add('show-answer');
+                }
+            });
+
+            // 4. CHẤM ĐÚNG SAI (1.5đ / 6 câu = 0.25đ/câu)
+            document.querySelectorAll('#section-tf .question-block').forEach(block => {
+                const correctAns = block.dataset.correct; // "true" or "false" string
+                const userAns = block.querySelector('input[type="radio"]:checked');
+
+                if (userAns && userAns.value === correctAns) {
+                    totalScore += 0.25;
+                    correctCount++;
+                    block.classList.add('correct');
+                } else {
+                    block.classList.add('incorrect');
+                    block.classList.add('show-answer');
+                }
+            });
+
+            // 5. CHẤM TÌNH HUỐNG (2.5đ)
+            // 5a. Tính toán (1đ)
+            const ppmInput = document.getElementById('ppm-input');
+            const ppmBlock = document.getElementById('calc-block');
+            const userPpm = parseFloat(ppmInput.value);
+            const correctPpm = 138.9;
+            
+            // Chấp nhận sai số +- 0.5
+            if (!isNaN(userPpm) && Math.abs(userPpm - correctPpm) <= 0.5) {
+                totalScore += 1.0;
+                correctCount++; // Tính là 1 ý đúng
+                ppmBlock.classList.add('correct');
+            } else {
+                ppmBlock.classList.add('incorrect');
+                ppmBlock.classList.add('show-answer');
+            }
+
+            // 5b. Đánh giá (1.5đ)
+            const riskBlock = document.getElementById('risk-block');
+            const userRisk = document.querySelector('input[name="risk"]:checked');
+            
+            if (userRisk && userRisk.value === 'danger') {
+                totalScore += 1.5;
+                correctCount++; // Tính là 1 ý đúng
+                riskBlock.classList.add('correct');
+            } else {
+                riskBlock.classList.add('incorrect');
+                riskBlock.classList.add('show-answer');
+            }
+
+            // HIỂN THỊ KẾT QUẢ
+            const resultBox = document.getElementById('result-box');
+            const scoreDisplay = document.getElementById('total-score');
+            const correctDisplay = document.getElementById('correct-count');
+            const msgDisplay = document.getElementById('feedback-msg');
+
+            // Làm tròn điểm số đến 2 chữ số thập phân (để tránh lỗi floating point 9.9999)
+            totalScore = Math.round(totalScore * 100) / 100;
+
+            scoreDisplay.textContent = totalScore;
+            correctDisplay.textContent = correctCount;
+
+            resultBox.style.display = 'block';
+            
+            // Màu sắc box kết quả
+            if (totalScore >= 9) {
+                resultBox.style.backgroundColor = '#d4edda';
+                resultBox.style.color = '#155724';
+                msgDisplay.textContent = "Xuất sắc! Bạn đã nắm rất vững kiến thức.";
+            } else if (totalScore >= 7) {
+                resultBox.style.backgroundColor = '#fff3cd';
+                resultBox.style.color = '#856404';
+                msgDisplay.textContent = "Tốt! Bạn đã hiểu bài, hãy cố gắng thêm chút nữa.";
+            } else if (totalScore >= 5) {
+                resultBox.style.backgroundColor = '#e2e3e5';
+                resultBox.style.color = '#383d41';
+                msgDisplay.textContent = "Cần luyện thêm! Bạn cần ôn lại các kiến thức cơ bản.";
+            } else {
+                resultBox.style.backgroundColor = '#f8d7da';
+                resultBox.style.color = '#721c24';
+                msgDisplay.textContent = "Xem lại bài nhé! Kiến thức còn hổng nhiều.";
+            }
+
+            // Tự động cuộn xuống phần kết quả
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- HÀM RESET ---
+        function resetExam() {
+            // Xóa class style
+            document.querySelectorAll('.correct, .incorrect, .show-answer').forEach(el => {
+                el.classList.remove('correct', 'incorrect', 'show-answer');
+            });
+
+            // Reset Kéo thả: Đưa hết về source
+            dropZones.forEach(zone => {
+                if(zone.firstElementChild) {
+                    sourceContainer.appendChild(zone.firstElementChild);
+                }
+            });
+            shuffleDraggables(); // Trộn lại
+
+            // Reset Dropdown
+            document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+
+            // Reset Radio inputs
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+
+            // Reset Text inputs
+            document.querySelectorAll('input[type="number"], input[type="text"]').forEach(i => i.value = '');
+
+            // Ẩn kết quả
+            document.getElementById('result-box').style.display = 'none';
+
+            // Cuộn lên đầu trang
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
